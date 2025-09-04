@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f2027" />
+  <title>UPSIC — Entry Form</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.jpg" />
+
+  <!-- Poppins + Material Symbols for subtle icons (no external JS) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #0f2027;
+      --bg-2: #203a43;
+      --bg-3: #2c5364;
+      --brand: #ffdd57;
+      --brand-2: #f5b700;
+      --surface: rgba(18, 18, 18, 0.76);
+      --text: #eef3f7;
+      --muted: #c9d2da;
+      --error: #ff5c5c;
+      --ok: #0adf8b;
+      --ring: rgba(255, 221, 87, 0.6);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 200% 200%;
+      animation: bgShift 12s ease-in-out infinite;
+    }
+
+    @keyframes bgShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Subtle animated grid overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: linear-gradient(transparent 23px, rgba(255, 255, 255, .08) 24px),
+        linear-gradient(90deg, transparent 23px, rgba(255, 255, 255, .08) 24px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 75%);
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 40px);
+    }
+
+    .card {
+      width: min(720px, 96vw);
+      background: var(--surface);
+      backdrop-filter: blur(10px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 4vw, 30px);
+      position: relative;
+      overflow: hidden;
+      outline: 1px solid rgba(255, 255, 255, 0.06);
+      animation: cardIn .65s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        transform: translateY(10px) scale(.98);
+        opacity: 0;
+      }
+
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .shine {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(800px 400px at 10% -20%, rgba(255, 221, 87, .20), transparent 45%),
+        radial-gradient(800px 400px at 110% 120%, rgba(245, 183, 0, .18), transparent 40%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .logos {
+      display: grid;
+      place-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logos img {
+      height: 84px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+      transition: transform .25s ease;
+    }
+
+    .logos img:hover {
+      transform: translateY(-2px) rotate(-.5deg);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--brand);
+      margin: 10px 0 2px;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      letter-spacing: .3px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: .95rem;
+      color: var(--muted);
+      margin: 8px 0 16px;
+    }
+
+    .subtitle a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin: 10px auto 14px;
+    }
+
+    .lang-toggle,
+    .reset-btn {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .12);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: .86rem;
+      transition: .2s;
+    }
+
+    .lang-toggle:hover,
+    .reset-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .clock {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: rgba(0, 0, 0, .35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      position: relative;
+    }
+
+    .field .material-symbols-rounded {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      opacity: .85;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      width: 100%;
+      padding: 14px 14px 14px 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: #f7fafc;
+      color: #0b1220;
+      font-size: 15px;
+      transition: box-shadow .15s ease, border-color .15s ease, transform .05s ease;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    select {
+      padding-left: 40px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .helper {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Button */
+    .btn {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      border: none;
+    }
+
+    .btn:hover {
+      filter: saturate(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.loading {
+      background: #3a3a3a;
+      color: #fff;
+      cursor: wait;
+    }
+
+    .btn.loading::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 3px solid #fff;
+      border-top: 3px solid transparent;
+      border-radius: 50%;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: translateY(-50%) rotate(360deg);
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #10151a;
+      color: #e9f1f7;
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      z-index: 50;
+      font-size: .95rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="formTitle">
+      <div class="shine" aria-hidden="true"></div>
+
+      <!-- Clock -->
+      <div class="clock" id="clock" aria-live="polite"></div>
+
+      <!-- Logos -->
+      <div class="logos">
+        <img src="logo.jpg" alt="Company Logo" />
+      </div>
+
+      <h1 id="formTitle">UPSIC</h1>
+
+
+      <div class="controls" aria-label="Quick actions">
+        <button type="button" class="lang-toggle" id="langBtn">हिंदी / English</button>
+        <button type="button" class="reset-btn" id="resetBtn" title="Clear form">Reset</button>
+      </div>
+
+      <form id="customerForm" novalidate>
+        <div class="two-col">
+          <div class="field">
+            <span class="material-symbols-rounded" aria-hidden="true">badge</span>
+            <input type="text" name="name" id="nameField" placeholder="Your Name" autocomplete="name" required
+              aria-required="true" />
+          </div>
+          <div class="field">
+            <span class="material-symbols-rounded" aria-hidden="true">call</span>
+            <input type="tel" name="phone" id="phoneField" placeholder="Phone" inputmode="numeric" pattern="[0-9]{10}"
+              autocomplete="tel" aria-describedby="phoneHelp" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <span class="material-symbols-rounded" aria-hidden="true">alternate_email</span>
+            <input type="email" name="email" id="emailField" placeholder="Email" autocomplete="email"
+              aria-describedby="emailHelp" />
+          </div>
+          <div class="field">
+            <span class="material-symbols-rounded" aria-hidden="true">home_pin</span>
+            <input type="text" name="address" id="addressField" placeholder="Your Address" autocomplete="street-address"
+              required aria-required="true" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="material-symbols-rounded" aria-hidden="true">edit_note</span>
+          <textarea name="remark" id="remarkField" placeholder="Your Remark" required aria-required="true"></textarea>
+          <p class="helper" id="emailHelp">Email optional. If no email, please add a phone number.</p>
+        </div>
+
+        <div class="field">
+          <span class="material-symbols-rounded" aria-hidden="true">flag</span>
+          <select name="purpose" id="purposeField" required aria-required="true">
+            <option value="" disabled selected>Reason for Visit</option>
+            <option>Residential</option>
+            <option>Plot</option>
+            <option>Apartment</option>
+            <option>Villa</option>
+            <option>Commercial</option>
+            <option>Office Space</option>
+            <option>Industrial Plot</option>
+            <option>Showroom</option>
+            <option>Manufacturing</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="otherPurposeWrap">
+          <span class="material-symbols-rounded" aria-hidden="true">more_horiz</span>
+          <input type="text" id="otherPurpose" name="other_purpose" placeholder="Please specify your purpose" />
+        </div>
+
+        <button type="submit" id="submitButton" class="btn">Submit your details</button>
+
+        <p id="thankYouMessage" class="helper hidden" aria-live="polite"
+          style="color: var(--ok); font-weight: 600; text-align:center;">✅ Thank You! Your details have been submitted.
+        </p>
+        <p class="helper" id="privacyNote" style="text-align:center;">We respect your privacy. Your details are safe
+          with us.</p>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // === CONFIG ===
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx6-cvXd9NLWPHLBReT-Z_gXu6BeudILp9E2Lxrj3VSLsntrwMaDi3wdt3g6bsISLUL/exec";
+
+    let currentLang = "en";
+    const translations = {
+      en: {
+        title: "UPSIC — Entry Form",
+        name: "Your Name",
+        phone: "Phone",
+        email: "Email",
+        address: "Your Address",
+        remark: "Your Remark",
+        purposeDefault: "Reason for Visit",
+        purposes: ["Residential", "Plot", "Apartment", "Villa", "Commercial", "Office Space", "Industrial Plot", "Showroom", "Manufacturing", "Other"],
+        purposeOtherPlaceholder: "Please specify your purpose",
+        submit: "Submit your details",
+        thankYou: "✅ Thank You! Your details have been submitted.",
+        privacy: "We respect your privacy. Your details are safe with us.",
+        alert: "Please provide at least a phone number or an email address.",
+        phoneHelp: "10-digit Indian mobile number (no country code)",
+      },
+      hi: {
+        title: "यूपीएसआईसी — एंट्री फॉर्म",
+        name: "आपका नाम",
+        phone: "मोबाइल नंबर",
+        email: "ईमेल",
+        address: "आपका पता",
+        remark: "आपकी टिप्पणी",
+        purposeDefault: "आप किसलिए आए हैं?",
+        purposes: ["रेज़िडेंशियल", "प्लॉट", "अपार्टमेंट", "विला", "कॉमर्शियल", "ऑफिस स्पेस", "इंडस्ट्रियल प्लॉट", "शोरूम", "मैन्युफैक्चरिंग", "अन्य"],
+        purposeOtherPlaceholder: "कृपया अपना उद्देश्य लिखें",
+        submit: "अपनी जानकारी सबमिट करें",
+        thankYou: "✅ धन्यवाद! आपकी जानकारी सफलतापूर्वक सबमिट हो गई है।",
+        privacy: "हम आपकी जानकारी सुरक्षित रखते हैं।",
+        alert: "कृपया कम से कम एक फोन नंबर या ईमेल दें।",
+        phoneHelp: "10 अंकों का मोबाइल नंबर (बिना देश कोड)",
+      }
+    };
+
+    // === UTILS ===
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      const t = translations[currentLang];
+      $("formTitle").textContent = t.title;
+      $("nameField").placeholder = t.name;
+      $("phoneField").placeholder = t.phone;
+      $("emailField").placeholder = t.email;
+      $("addressField").placeholder = t.address;
+      $("remarkField").placeholder = t.remark;
+      $("otherPurpose").placeholder = t.purposeOtherPlaceholder;
+
+      const sel = $("purposeField");
+      const cur = sel.value;
+      sel.innerHTML = `<option value="" disabled>${t.purposeDefault}</option>`;
+      t.purposes.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.textContent = p; opt.value = p;
+        sel.appendChild(opt);
+      });
+      // keep previously selected if still exists
+      const found = [...sel.options].find(o => o.value === cur);
+      sel.value = found ? cur : "";
+
+      $("submitButton").textContent = t.submit;
+      $("privacyNote").textContent = t.privacy;
+      $("emailHelp").textContent = t.phoneHelp;
+
+      toast(currentLang === 'en' ? 'Language: English' : 'भाषा: हिन्दी');
+    }
+
+    // Clock
+    function updateClock() {
+      const el = $("clock");
+      const now = new Date();
+      const date = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+      const ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+      m = m < 10 ? "0" + m : m; s = s < 10 ? "0" + s : s;
+      el.textContent = `${date} ${h}:${m}:${s} ${ampm}`;
+    }
+
+    // Persist minimal draft to avoid accidental loss
+    const DRAFT_KEY = 'upsic_entry_draft_v1';
+    function saveDraft() {
+      const data = new FormData($("customerForm"));
+      const obj = Object.fromEntries(data.entries());
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(obj)); } catch { }
+    }
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY); if (!raw) return;
+        const obj = JSON.parse(raw);
+        for (const k in obj) { const el = document.querySelector(`[name="${k}"]`); if (el) el.value = obj[k]; }
+      } catch { }
+    }
+
+    // Form logic
+    const form = $("customerForm");
+
+    function showOtherPurposeIfNeeded() {
+      const isOther = $("purposeField").value.toLowerCase().startsWith("other") ||
+        $("purposeField").value === "अन्य";
+      $("otherPurposeWrap").classList.toggle("hidden", !isOther);
+      $("otherPurpose").toggleAttribute('required', isOther);
+    }
+
+    function setLoading(btn, state) {
+      btn.classList.toggle("loading", state); btn.disabled = state;
+    }
+
+    function celebrate() {
+      confetti({ particleCount: 130, spread: 80, origin: { y: 0.65 } });
+      setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 0.15, y: 0.6 } }), 150);
+      setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0.85, y: 0.6 } }), 300);
+    }
+
+    function validAtLeastOneContact() {
+      const phone = form.phone.value.trim();
+      const email = form.email.value.trim();
+      return !!(phone || email);
+    }
+
+    // === INIT ===
+    updateClock(); setInterval(updateClock, 1000);
+    loadDraft(); showOtherPurposeIfNeeded();
+
+    // Events
+    $("purposeField").addEventListener('change', showOtherPurposeIfNeeded);
+    document.addEventListener('input', (e) => {
+      if (e.target.closest('#customerForm')) saveDraft();
+    });
+
+    $("langBtn").addEventListener('click', toggleLanguage);
+    $("resetBtn").addEventListener('click', () => { form.reset(); saveDraft(); showOtherPurposeIfNeeded(); toast('Cleared'); });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = translations[currentLang];
+
+      // Basic custom validation
+      if (!validAtLeastOneContact()) {
+        toast(t.alert);
+        $("phoneField").focus();
+        return;
+      }
+
+      // Native validation handshake
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      const btn = $("submitButton");
+      setLoading(btn, true);
+
+      try {
+        // Using no-cors helps with certain GAS deployments that don't return CORS headers.
+        await fetch(scriptURL, { method: "POST", body: new FormData(form), mode: 'no-cors' });
+
+        form.reset(); saveDraft(); showOtherPurposeIfNeeded();
+
+        const msg = $("thankYouMessage");
+        msg.textContent = t.thankYou;
+        msg.classList.remove('hidden');
+        celebrate();
+        toast('Submitted ✨');
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+      } catch (err) {
+        console.error(err);
+        toast("Error saving data. Please try again.");
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+
+</html>
